@@ -1,0 +1,109 @@
+/* 1. 변수 선언 */
+:root {
+    --primary-color: #2B333C;
+    --secondary-color: #F2EFE9;
+    --bg-color: #C99B67;
+    --text-color: #2B333C;
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Noto Serif', serif;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 16px;
+}
+
+/* 2. 전체 레이아웃 (Flexbox + 푸터 고정) */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+main { flex: 1; }
+
+/* 3. 기본 컴포넌트 */
+h1, h2, h3 { font-family: var(--font-heading); color: var(--primary-color); }
+
+header { background: var(--secondary-color); padding: var(--spacing-sm); }
+.navbar { display: flex; justify-content: space-between; align-items: center; }
+.nav-links { display: flex; list-style: none; gap: var(--spacing-md); }
+
+.hero-section { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--spacing-lg) var(--spacing-sm); justify-content: center; }
+
+.work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md); padding: var(--spacing-md); }
+.work-card { background: var(--secondary-color); padding: var(--spacing-md); border-radius: var(--border-radius-md); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.work-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); }
+
+.btn-primary { background-color: var(--primary-color); color: var(--secondary-color); padding: 10px 20px; text-decoration: none; border-radius: var(--border-radius-sm); transition: background-color 0.3s ease, transform 0.2s ease; }
+.btn-primary:hover { background-color: var(--bg-color); cursor: pointer; transform: scale(1.05); }
+
+footer { margin-top: auto; padding: var(--spacing-md); text-align: center; background: var(--primary-color); color: var(--secondary-color); }
+
+/* 4. 반응형 디자인 */
+@media (max-width: 768px) {
+    .skills-container { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+    .navbar { display: none; }
+    .hero-section h1 { font-size: 1.3rem; }
+    .work-grid { grid-template-columns: 1fr; }
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* 애니메이션 규칙 */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+.delay-1 { animation-delay: 0s;   }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.4s; }
+.delay-4 { animation-delay: 0.6s; } /* 이 줄을 반드시 추가하세요! */
+
+/* 1번: 섹션 간격을 넓혀주는 코드 */
+section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* 이 코드만 남기고 나머지 모바일 관련 코드는 다 지우세요 */
+@media (max-width: 768px) {
+    header { padding: 10px !important; }
+    
+    .navbar { 
+        display: flex !important; 
+        flex-direction: column !important; 
+        align-items: center !important; 
+    }
+    
+    .nav-links { 
+        display: flex !important; 
+        flex-direction: row !important; 
+        justify-content: center !important; 
+        gap: 10px !important; 
+        padding: 0 !important; 
+        margin: 10px 0 0 0 !important; 
+    }
+    
+    .nav-links li { list-style: none !important; }
+}
